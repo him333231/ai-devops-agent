@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  ai-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app # Mount local code to allow the agent to test and modify it
+      - ~/.gitconfig:/root/.gitconfig:ro # Pass git identity
+    env_file:
+      - .env
+    environment:
+      - LOG_FILE_PATH=/app/logs/application.log
